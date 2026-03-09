@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日のラッキーアイテム</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+header{padding:2rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}
+h1{font-size:2rem;margin-bottom:.4rem}
+.sub{color:#94a3b8;font-size:.9rem}
+main{max-width:600px;margin:2rem auto;padding:0 1.5rem}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:2rem;margin-bottom:1.5rem;text-align:center}
+.btn-big{width:100%;padding:1.5rem;font-size:1.2rem;background:linear-gradient(135deg,#f59e0b,#d97706);border:none;border-radius:10px;color:#000;cursor:pointer;font-family:inherit;font-weight:900;margin:1rem 0;transition:transform .2s}
+.btn-big:hover{transform:scale(1.02)}
+.lucky-card{background:rgba(245,158,11,.05);border:2px solid rgba(245,158,11,.3);border-radius:12px;padding:2rem;display:none;animation:pop .4s}
+.lucky-emoji{font-size:4rem;margin:.5rem 0;display:block}
+.lucky-name{font-size:1.8rem;font-weight:900;color:#f59e0b;margin-bottom:.5rem}
+.lucky-reason{color:#cbd5e1;line-height:1.8;font-size:.95rem}
+.lucky-color{display:inline-block;padding:.3rem 1rem;border-radius:999px;font-size:.85rem;margin-top:1rem;font-weight:700}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+</style></head><body>
+<header><h1>✨ 今日のラッキーアイテム</h1><p class="sub">毎日変わるラッキーアイテム診断</p></header>
+<main>
+<div class="panel">
+  <button class="btn-big" onclick="draw()">✨ 今日のラッキーアイテムを見る</button>
+  <div class="lucky-card" id="card">
+    <span class="lucky-emoji" id="emoji"></span>
+    <div class="lucky-name" id="name"></div>
+    <div class="lucky-reason" id="reason"></div>
+    <div class="lucky-color" id="color"></div>
+  </div>
+</div>
+</main>
+<script>
+const items=[
+  {emoji:"🍀",name:"四つ葉のクローバー",reason:"今日は幸運の波が来ています。道端を歩くとき、ふと足元を見てみましょう。",color:"#10b981",colorName:"ラッキーカラー：グリーン"},
+  {emoji:"☕",name:"ホットコーヒー",reason:"温かい飲み物があなたを守ります。今日の一杯は特別なご縁を運ぶ。",color:"#92400e",colorName:"ラッキーカラー：ブラウン"},
+  {emoji:"📚",name:"読みかけの本",reason:"知識がドアを開きます。今日は読書が吉。10ページだけでも読んでみて。",color:"#1d4ed8",colorName:"ラッキーカラー：ブルー"},
+  {emoji:"🎧",name:"イヤホン",reason:"音楽があなたを守護します。お気に入りの曲を聴いて出かけましょう。",color:"#7c3aed",colorName:"ラッキーカラー：パープル"},
+  {emoji:"🪴",name:"観葉植物",reason:"自然のエネルギーが活力を与えます。植物に話しかけると特に効果大。",color:"#16a34a",colorName:"ラッキーカラー：グリーン"},
+  {emoji:"🌂",name:"傘",reason:"備えあれば憂いなし。傘を持っていくと、思わぬ幸運が降り注ぎます。",color:"#0891b2",colorName:"ラッキーカラー：シアン"},
+  {emoji:"📷",name:"カメラ",reason:"今日は良い瞬間に出会います。写真に収めることで記憶が宝になる。",color:"#d97706",colorName:"ラッキーカラー：アンバー"},
+  {emoji:"🪙",name:"古いコイン",reason:"お財布の中の古いコインを持ち歩いて。金運上昇の兆しあり。",color:"#ca8a04",colorName:"ラッキーカラー：ゴールド"},
+  {emoji:"🎀",name:"リボン",reason:"小さな飾りが大きな縁を呼びます。何か赤いものを身に着けると吉。",color:"#ec4899",colorName:"ラッキーカラー：ピンク"},
+  {emoji:"🌿",name:"ハーブティー",reason:"香りが幸運を呼び込みます。今日はゆっくりお茶を飲む時間を作って。",color:"#65a30d",colorName:"ラッキーカラー：ライム"},
+];
+function draw(){
+  const today=new Date();
+  const seed=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+  const item=items[seed%items.length];
+  document.getElementById("emoji").textContent=item.emoji;
+  document.getElementById("name").textContent=item.name;
+  document.getElementById("reason").textContent=item.reason;
+  const colorEl=document.getElementById("color");
+  colorEl.textContent=item.colorName;
+  colorEl.style.cssText="background:"+item.color+"22;border:1px solid "+item.color+";color:"+item.color;
+  document.getElementById("card").style.display="block";
+}
+</script></body></html>
