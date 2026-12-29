@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する今日のラッキーアイテムアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/lucky-item-daily/
+
+## ライセンス
+
+[MIT License](LICENSE)
